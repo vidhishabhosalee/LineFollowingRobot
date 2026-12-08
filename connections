@@ -1,0 +1,50 @@
+## Hardware Connections
+
+### 1. IR Sensor Connections
+
+| IR Sensor | Arduino Uno |
+|---|---|
+| Left Sensor OUT | Digital Pin 2 |
+| Right Sensor OUT | Digital Pin 3 |
+| VCC | 5V |
+| GND | GND |
+
+### 2. L298N Motor Driver Connections
+
+| L298N Pin | Arduino Uno |
+|---|---|
+| ENA | Digital Pin 11 (PWM) |
+| IN1 | Digital Pin 10 |
+| IN2 | Digital Pin 9 |
+| IN3 | Digital Pin 8 |
+| IN4 | Digital Pin 7 |
+| ENB | Digital Pin 6 (PWM) |
+| GND | Arduino GND |
+
+### 3. Motor Connections
+
+| Motor | L298N Output |
+|---|---|
+| Left DC Gear Motor | OUT1 and OUT2 |
+| Right DC Gear Motor | OUT3 and OUT4 |
+
+### 4. Power Supply Connections
+
+- Battery Positive (+) → L298N +12V/VIN
+- Battery Negative (-) → L298N GND
+- Arduino GND → L298N GND
+- Both IR Sensor VCC → Arduino 5V
+- Both IR Sensor GND → Arduino GND
+
+**Note:** Remove the ENA and ENB jumpers when using Arduino PWM pins D11 and D6 for motor speed control. Use a suitable battery voltage for your motors and driver. Ensure all grounds are connected together.
+
+### 5. Working Logic
+
+| Left IR Sensor | Right IR Sensor | Robot Movement |
+|---|---|---|
+| LOW | LOW | Move Forward |
+| LOW | HIGH | Turn Right |
+| HIGH | LOW | Turn Left |
+| HIGH | HIGH | Stop |
+
+*Note: The logic assumes the IR sensors output LOW when detecting the line.*
